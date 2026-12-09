@@ -31,6 +31,7 @@ export function setApiBase(url) {
 
 // 商品一覧を描画する（onAdd(product) は「カートに追加」ボタンの押下処理）
 export function renderProducts(products, onAdd) {
+  productsEl.innerHTML = "";
   if (products.length === 0) {
     productsEl.innerHTML = `<p class="empty">商品がありません。</p>`;
     return;
