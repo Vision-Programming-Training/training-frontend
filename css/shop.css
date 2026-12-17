@@ -6,3 +6,6 @@
 
 /* カート内の 1 行 */
 .cart-item { display: flex; justify-content: space-between; align-items: center; padding: .35rem 0; border-bottom: 1px dashed #eee; }
+
+/* 商品一覧の検索ボックス */
+#product-search { margin-bottom: 16px;}
