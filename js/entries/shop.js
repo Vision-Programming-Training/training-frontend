@@ -9,8 +9,11 @@ import * as ui from "../ui/render.js";
 // main 固有の画面要素
 const couponEl = document.getElementById("coupon");
 const orderBtn = document.getElementById("order-btn");
+const searchEl = document.getElementById("product-search");
 
 ui.setApiBase(API_BASE_URL);
+// 商品一覧を保存する（検索時に再利用するため）
+let allProducts = [];
 
 // カートの状態を画面に反映し直す
 function refreshCart() {
@@ -32,10 +35,18 @@ function removeFromCart(productId) {
   refreshCart();
 }
 
+// 商品名で絞り込む
+function searchProducts() {
+  const keyword = searchEl.value.trim();
+  const filteredProducts = allProducts.filter(product => product.name.includes(keyword));
+  ui.renderProducts(filteredProducts, addToCart);
+}
+
 // 商品一覧を読み込んで描画する
 async function loadProducts() {
   try {
     const products = await fetchProducts();
+    allProducts = products; // 検索用に保存
     ui.renderProducts(products, addToCart);
   } catch (err) {
     ui.showProductsError(err.message);
@@ -82,6 +93,7 @@ async function submitOrder() {
 
 // ---- 起動 ----
 orderBtn.addEventListener("click", submitOrder);
+searchEl.addEventListener("input", searchProducts);
 
 loadProducts();
 loadCoupons();
