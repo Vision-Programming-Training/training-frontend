@@ -95,8 +95,11 @@ export function showCouponsError(message) {
   couponsEl.innerHTML = `<div class="message error">${escapeHtml(message)}</div>`;
 }
 
-// カートを描画する（onRemove(productId) は「削除」ボタンの押下処理）
-export function renderCart(items, subtotal, onRemove) {
+// カートを描画する
+// onDecrease(productId) :「-」ボタンの押下処理
+// onIncrease(productId) :「+」ボタンの押下処理
+// onRemove(productId) :「削除」ボタンの押下処理
+export function renderCart(items, subtotal, onDecrease, onIncrease, onRemove) {
   resultEl.innerHTML = "";
 
   if (items.length === 0) {
@@ -110,13 +113,39 @@ export function renderCart(items, subtotal, onRemove) {
   for (const { product, quantity } of items) {
     const row = document.createElement("div");
     row.className = "cart-item";
+
+    // 商品名
     row.innerHTML = `
-      <div>${escapeHtml(product.name)} <span class="muted">× ${quantity}</span></div>
+      <div>${escapeHtml(product.name)}</div>
     `;
 
     const right = document.createElement("div");
-    right.innerHTML = `<span style="margin-right:.5rem;">${yen(product.price * quantity)}</span>`;
+    right.style.display = "flex";
+    right.style.alignItems = "center";
+    right.style.gap = "0.5rem";
 
+    // 金額
+    right.innerHTML = `<span>${yen(product.price * quantity)}</span>`;
+
+    // 「-」ボタン
+    const decreaseBtn = document.createElement("button");
+    decreaseBtn.textContent = "-";
+    decreaseBtn.addEventListener("click", () => onDecrease(product.id));
+    right.appendChild(decreaseBtn);
+
+    // 数量
+    const quantityEl = document.createElement("span");
+    quantityEl.textContent = `${quantity}`;
+    right.appendChild(quantityEl);
+
+    // 「+」ボタン
+    const increaseBtn = document.createElement("button");
+    increaseBtn.textContent = "+";
+    increaseBtn.disabled = quantity >= product.stock;
+    increaseBtn.addEventListener("click", () => onIncrease(product.id));
+    right.appendChild(increaseBtn);
+
+    // 削除ボタン
     const removeBtn = document.createElement("button");
     removeBtn.textContent = "削除";
     removeBtn.addEventListener("click", () => onRemove(product.id));

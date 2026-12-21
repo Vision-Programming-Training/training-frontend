@@ -14,7 +14,7 @@ ui.setApiBase(API_BASE_URL);
 
 // カートの状態を画面に反映し直す
 function refreshCart() {
-  ui.renderCart(cart.getCartItems(), cart.getSubtotal(), removeFromCart);
+  ui.renderCart(cart.getCartItems(), cart.getSubtotal(), decreaseQuantity, increaseQuantity,removeFromCart);
 }
 
 // 「カートに追加」ボタンの処理
@@ -23,6 +23,18 @@ function addToCart(product) {
     alert(`「${product.name}」の在庫は ${product.stock} 個までです。`);
     return;
   }
+  refreshCart();
+}
+
+// 「-」ボタンの処理
+function decreaseQuantity(productId) {
+  cart.decreaseQuantity(productId);
+  refreshCart();
+}
+
+// 「+」ボタンの処理
+function increaseQuantity(productId) {
+  cart.increaseQuantity(productId);
   refreshCart();
 }
 
