@@ -47,7 +47,7 @@ async function loadProducts() {
   try {
     const products = await fetchProducts();
     allProducts = products; // 検索用に保存
-    ui.renderProducts(products, addToCart);
+    searchProducts(); // 商品名で絞り込んだ結果を描画する（検索結果が空なら全表示）
   } catch (err) {
     ui.showProductsError(err.message);
   }
