@@ -11,9 +11,12 @@ const couponEl = document.getElementById("coupon");
 const orderBtn = document.getElementById("order-btn");
 const searchEl = document.querySelector(".product-search");
 
-ui.setApiBase(API_BASE_URL);
 // 商品一覧を保存する（検索時に再利用するため）
 let allProducts = [];
+
+searchEl.disabled = true;
+
+ui.setApiBase(API_BASE_URL);
 
 // カートの状態を画面に反映し直す
 function refreshCart() {
@@ -47,6 +50,7 @@ async function loadProducts() {
   try {
     const products = await fetchProducts();
     allProducts = products; // 検索用に保存
+    searchEl.disabled = false;
     searchProducts(); // 商品名で絞り込んだ結果を描画する（検索結果が空なら全表示）
   } catch (err) {
     ui.showProductsError(err.message);
