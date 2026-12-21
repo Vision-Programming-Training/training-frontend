@@ -9,7 +9,7 @@ import * as ui from "../ui/render.js";
 // main 固有の画面要素
 const couponEl = document.getElementById("coupon");
 const orderBtn = document.getElementById("order-btn");
-const searchEl = document.getElementById("product-search");
+const searchEl = document.querySelector(".product-search");
 
 ui.setApiBase(API_BASE_URL);
 // 商品一覧を保存する（検索時に再利用するため）
