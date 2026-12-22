@@ -8,4 +8,4 @@
 .cart-item { display: flex; justify-content: space-between; align-items: center; padding: .35rem 0; border-bottom: 1px dashed #eee; }
 
 /* 商品一覧の検索ボックス */
-.product-search { display: flex; justify-content: center; margin-bottom: 2rem; }
+.product-search { margin-bottom: 2rem; }

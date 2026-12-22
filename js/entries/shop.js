@@ -9,7 +9,7 @@ import * as ui from "../ui/render.js";
 // main 固有の画面要素
 const couponEl = document.getElementById("coupon");
 const orderBtn = document.getElementById("order-btn");
-const searchEl = document.querySelector(".product-search");
+const searchEl = document.getElementById("product-search");
 
 // 商品一覧を保存する（検索時に再利用するため）
 let allProducts = [];
@@ -53,6 +53,7 @@ async function loadProducts() {
     searchEl.disabled = false;
     searchProducts(); // 商品名で絞り込んだ結果を描画する（検索結果が空なら全表示）
   } catch (err) {
+    searchEl.disabled = true;
     ui.showProductsError(err.message);
   }
 }
