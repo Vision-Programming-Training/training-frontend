@@ -77,16 +77,37 @@ function renderOrders(orders) {
         </div>
         <div class="muted">${escapeHtml(formatDate(order.createdAt))}</div>
       </div>
-      ${renderItems(order.items)}
       ${couponLine}
       <div class="total">お支払い金額（税込）: ${yen(order.totalAmount)}</div>
       ${cancelLine}
     `;
 
+    // 注文明細を折りたたみ表示する
+    const detailsEl = document.createElement("div");
+    detailsEl.id = `order-details-${order.id}`;
+    detailsEl.className = "order-details";
+    detailsEl.innerHTML = renderItems(order.items);
+
+    // 明細の開閉ボタン
+    const detailsBtn = document.createElement("button");
+    detailsBtn.type = "button";
+    detailsBtn.textContent = "▶ 明細を見る";
+    detailsBtn.setAttribute("aria-expanded", "false");
+
+    detailsBtn.addEventListener("click", () => {
+      const isOpen = detailsEl.classList.toggle("open");
+      detailsBtn.setAttribute("aria-expanded", String(isOpen));
+      detailsBtn.textContent = isOpen ? "▼ 明細を閉じる" : "▶ 明細を見る";
+    });
+
+    // 「注文をキャンセル」ボタン
     const cancelBtn = card.querySelector(".cancel-btn");
     if (cancelBtn) {
       cancelBtn.addEventListener("click", () => handleCancel(order.id, cancelBtn));
     }
+
+    card.appendChild(detailsBtn);
+    card.appendChild(detailsEl);
 
     ordersEl.appendChild(card);
   }
