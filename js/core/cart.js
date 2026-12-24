@@ -36,28 +36,35 @@ export function addToCart(product) {
   return true;
 }
 
-// カート内の商品の数量を1つ増やす（在庫を超える場合は増やさず false を返す）
+// カート内の商品の数量を1つ増やす（在庫を超える場合は増やさない）
 export function increaseQuantity(productId) {
   const entry = items.get(productId);
+
+  if (!entry) {
+    return;
+  }
+
   if (entry.quantity + 1 > entry.product.stock) {
-    return false;
+    return;
   }
 
   items.set(productId, { product: entry.product, quantity: entry.quantity + 1 });
-  return true;
 }
 
 // カート内の商品の数量を1つ減らす（0になったら削除する）
 export function decreaseQuantity(productId) {
   const entry = items.get(productId);
+
+  if (!entry) {
+    return;
+  }
+
   if (entry.quantity - 1 <= 0) {
     removeFromCart(productId);
   } else {
     items.set(productId, { product: entry.product, quantity: entry.quantity - 1 });
   }
-  return true;
 }
-
 
 // 指定した商品をカートから取り除く
 export function removeFromCart(productId) {

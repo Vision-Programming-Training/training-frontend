@@ -14,7 +14,7 @@ ui.setApiBase(API_BASE_URL);
 
 // カートの状態を画面に反映し直す
 function refreshCart() {
-  ui.renderCart(cart.getCartItems(), cart.getSubtotal(), decreaseQuantity, increaseQuantity,removeFromCart);
+  ui.renderCart(cart.getCartItems(), cart.getSubtotal(), decreaseQuantity, increaseQuantity, removeFromCart);
 }
 
 // 「カートに追加」ボタンの処理

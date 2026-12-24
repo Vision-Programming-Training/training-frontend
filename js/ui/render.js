@@ -120,9 +120,7 @@ export function renderCart(items, subtotal, onDecrease, onIncrease, onRemove) {
     `;
 
     const right = document.createElement("div");
-    right.style.display = "flex";
-    right.style.alignItems = "center";
-    right.style.gap = "0.5rem";
+    right.className = "cart-item-right";
 
     // 金額
     right.innerHTML = `<span>${yen(product.price * quantity)}</span>`;
