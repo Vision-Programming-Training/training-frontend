@@ -17,3 +17,7 @@
 .order-actions { margin-top: .6rem; text-align: right; }
 .cancel-btn { color: #b91c1c; border-color: #f0c5c5; }
 .cancel-btn:hover:not(:disabled) { background: #fdeaea; }
+
+/* 注文明細の開閉ボタン */
+.order-details { display: none; }
+.order-details.open { display: block; }
