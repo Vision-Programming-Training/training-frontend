@@ -84,20 +84,23 @@ function renderOrders(orders) {
 
     // 注文明細を折りたたみ表示する
     const detailsEl = document.createElement("div");
-    detailsEl.id = `order-details-${order.id}`;
     detailsEl.className = "order-details";
     detailsEl.innerHTML = renderItems(order.items);
 
+    // 明細ボタンの文言
+    const openText = "▶ 明細を見る";
+    const closeText = "▼ 明細を閉じる";
+    
     // 明細の開閉ボタン
     const detailsBtn = document.createElement("button");
     detailsBtn.type = "button";
-    detailsBtn.textContent = "▶ 明細を見る";
+    detailsBtn.textContent = openText;
     detailsBtn.setAttribute("aria-expanded", "false");
 
     detailsBtn.addEventListener("click", () => {
       const isOpen = detailsEl.classList.toggle("open");
       detailsBtn.setAttribute("aria-expanded", String(isOpen));
-      detailsBtn.textContent = isOpen ? "▼ 明細を閉じる" : "▶ 明細を見る";
+      detailsBtn.textContent = isOpen ? closeText : openText;
     });
 
     // 「注文をキャンセル」ボタン
