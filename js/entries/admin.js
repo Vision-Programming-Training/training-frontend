@@ -51,8 +51,22 @@ function renderProducts(products) {
     const button = document.createElement("button");
     button.className = "primary";
     button.textContent = "価格を更新";
+    // 更新ボタンをクリックしたとき
     button.addEventListener("click", () => savePrice(product, input.value, button));
 
+    // キーボード操作
+    input.addEventListener("keydown", (event) => {
+      if (event.isComposing) return; // 日本語入力の変換確定中は無視する
+
+      if (event.key === "Enter") {
+        savePrice(product, input.value, button);
+      }
+      
+      if (event.key === "Escape") {
+        input.value = product.price;
+      }
+    });
+    
     controls.appendChild(input);
     controls.appendChild(button);
 
